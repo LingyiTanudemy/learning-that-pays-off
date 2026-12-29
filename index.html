@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning That Pays Off in Who You Become</title>
+<style>
+:root{--ink:#1b2126;--soft:#5c6770;--line:#dde2e6;--bg:#fff;--side:#f6f8f9;--acc:#1f5fa8;--tint:#e8f0fa}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+nav{background:var(--side);border-right:1px solid var(--line);padding:32px 22px;position:sticky;top:0;height:100vh;overflow:auto;font-size:15px}
+nav strong{display:block;margin-bottom:14px}
+nav a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.35}
+nav a:hover{color:var(--acc)}
+main{max-width:860px;width:100%;padding:52px 48px 100px}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:58px 0 12px}
+h3{font-size:18px;margin:28px 0 4px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.meta,.cap{color:var(--soft);font-size:15px}
+.promise{font-size:23px;line-height:1.4;border-left:4px solid var(--acc);padding:4px 0 4px 20px;margin:26px 0}
+.scroll{overflow-x:auto;margin:16px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500;font-size:14px}
+li{margin-bottom:7px}
+ol,ul{padding-left:24px}
+.ex{font-size:15.5px;color:var(--soft)}
+.ex b{color:var(--ink)}
+.chat{border:1px solid var(--line);border-radius:16px;max-width:620px;margin:20px 0 8px;overflow:hidden}
+.log{padding:20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5}
+.log p{margin:0}
+.me,.ai{padding:11px 15px;border-radius:15px;max-width:86%}
+.me{align-self:flex-end;background:var(--acc);color:#fff}
+.ai{align-self:flex-start;background:var(--side)}
+.ai p+p{margin-top:8px}
+.day{align-self:center;color:var(--soft);font-size:14px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{border:1px solid #a9c2de;color:var(--acc);border-radius:18px;padding:5px 12px;font-size:14.5px}
+.type{border-top:1px solid var(--line);padding:13px 20px;color:var(--soft);font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:16px 0}
+.pair h3{margin-top:0}
+@media(max-width:860px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 22px}nav a{display:inline-block;margin-right:14px}main{padding:32px 22px 70px}h1{font-size:31px}.pair{grid-template-columns:1fr;gap:12px}table{min-width:560px}}
+@media print{nav{display:none}.wrap{display:block}main{max-width:none;padding:0}}
+
+code{font-size:13.5px;background:var(--side);padding:1px 4px;border-radius:4px}
+figure.chat{margin:16px 0 8px}
+.clip{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.clip b,.clip small{display:block;line-height:1.35}.clip small,.result small{color:var(--soft);font-size:14px}
+.play{flex:none;width:44px;height:34px;border-radius:7px;background:var(--ink);position:relative}
+.play:after{content:"";position:absolute;left:17px;top:10px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:10px}
+.result small{display:block}
+.steps li{margin-bottom:10px}
+
+.tag{font-size:23px;color:var(--acc);margin:0 0 6px;line-height:1.35}
+.lead2{font-size:18px;color:var(--soft)}
+#ways-in h3{font-size:21px;margin-top:40px}
+.ends>div{border-top:3px solid var(--line);padding-top:16px}
+.ends>div:last-child{border-color:var(--acc)}
+.stairs{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.stairs li{background:var(--tint);border-top:3px solid var(--acc);padding:14px;margin:0;display:flex;flex-direction:column;gap:5px;line-height:1.35}
+.stairs li:nth-child(1){min-height:135px}.stairs li:nth-child(2){min-height:170px}.stairs li:nth-child(3){min-height:205px}.stairs li:nth-child(4){min-height:240px}
+.stairs b{font-size:18px}.stairs span{color:var(--acc)}.stairs small{font-size:14.5px;color:var(--soft)}
+.skill{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:11px 13px;margin-top:10px}
+.skill>small{display:block;color:var(--acc);font-size:14px}.skill .clip{margin:10px 0 0}
+.skill p{margin-top:4px}
+@media(max-width:700px){.stairs{grid-template-columns:1fr}.stairs li{min-height:0!important}}
+
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.path span{background:var(--tint);border:1px solid var(--acc);border-radius:7px;padding:9px 12px;font-size:15px;font-weight:600}
+.path .gap{background:none;border-style:dashed;color:var(--acc);font-weight:500}
+.become{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:18px 20px;margin:16px 0;max-width:620px}
+.become small{color:var(--soft);font-size:14px}.become>small{color:var(--acc);font-size:17px;font-weight:600}
+.become .pair{margin:12px 0 4px}.become ul{list-style:none;padding:0;margin:0}
+.become li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:9px 0;margin:0;font-size:15.5px;line-height:1.4}
+.become li span{color:var(--soft);text-align:right}
+.sidebyside{display:grid;grid-template-columns:2fr 3fr;gap:18px;align-items:start}
+.sidebyside .log{padding:16px;font-size:15.5px}.sidebyside .me,.sidebyside .ai{max-width:94%}
+#improve h3{font-size:20px;margin-top:34px}#improve .ends h3{font-size:17px;margin-top:0}
+@media(max-width:860px){.sidebyside{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+<strong>Learning That Pays Off in Who You Become</strong>
+<a href="#idea">The idea</a>
+<a href="#pain">Why learning stalls</a>
+<a href="#why-us">Why us, not ChatGPT</a>
+<a href="#ways-in">Three ways in</a>
+<a href="#identity">From value to identity</a>
+<a href="#helix">Helix today, and what's missing</a>
+<a href="#improve">What we'd build</a>
+<a href="#compare">The same goal, before and after</a>
+<a href="#changes">How the experience changes</a>
+<a href="#market">How we tell the story</a>
+<a href="#plan">What to do first</a>
+<a href="#test">How we'll know</a>
+<a href="#sources">Sources</a>
+</nav>
+<main>
+<h1>Learning That Pays Off in Who You Become</h1>
+<p class="tag">Solve today's problem. Keep the skill. Become the person you want to be.</p>
+<p class="meta">A personal note by Lingyi Tan · December 2026</p>
+<p>After spending more time exploring Helix, I put together a few personal thoughts on how AI could make learning more motivating: start with value people can feel today, and let it grow into who they become.</p>
+
+<section id="idea">
+<h2>The idea</h2>
+<p>People don't want courses. They want what learning does for them: a problem solved, a better job, a feeling of "I can do this." Today we ask them to pay the effort first and trust that the value will come.</p>
+<p class="promise">We turn that around. Start with value the learner can feel today, and let it grow into who they become.</p>
+<ol class="stairs">
+<li><b>Solve it</b><span>"That helped."</span><small>Get past a real problem today</small></li>
+<li><b>Understand it</b><span>"So that's why."</span><small>See the skill behind the answer</small></li>
+<li><b>Do it yourself</b><span>"I didn't need help."</span><small>Use the skill on the next problem</small></li>
+<li><b>Become it</b><span>"I'm good at this."</span><small>See yourself differently</small></li>
+</ol>
+<p>Each step gives the learner a reason to take the next one. That is how a single question can become continued learning.</p>
+</section>
+
+<section id="pain">
+<h2>Why learning stalls</h2>
+<p>We often call it a motivation problem. We think it's a <strong>value problem</strong>: people stop when they can't see what they're getting.</p>
+<div class="scroll"><table>
+<thead><tr><th>What learners feel</th><th>What's going wrong</th><th>What we do instead</th></tr></thead>
+<tbody>
+<tr><td><strong>"I'll start next week."</strong></td><td>The effort is now and the reward is months away</td><td>Give a useful result in the first session</td></tr>
+<tr><td><strong>"I should learn this, but why?"</strong></td><td>Nobody connected it to their life</td><td>Find the place in their week where it helps</td></tr>
+<tr><td><strong>"I finished. Now what?"</strong></td><td>The course ended before they used anything</td><td>Use it as part of learning it</td></tr>
+<tr><td><strong>"Am I any better?"</strong></td><td>They see hours and percentages</td><td>Show what they can do now that they couldn't before</td></tr>
+<tr><td><strong>"I'll just ask AI."</strong></td><td>An answer looks faster than a course</td><td>Give the answer <em>and</em> the skill behind it</td></tr>
+</tbody></table></div>
+<p>Research points the same way. Immediate rewards predict sticking with health and academic goals better than delayed ones do [1]. And when students connect a subject to their own lives, their results improve modestly (d = 0.24 across 33 studies) [2].</p>
+</section>
+
+<section id="why-us">
+<h2>Why us, not ChatGPT</h2>
+<p class="promise">AI can give you the answer. We help you become the person who knows it.</p>
+<h3>For example: one problem, two endings</h3>
+<p>Lena sells candles online. A thousand people visited her shop last month. Six bought something. She asks an AI for help.</p>
+<div class="pair ends">
+<div><h3>She gets an answer</h3>
+<p>"Here are 10 ways to increase sales." She tries two. One seems to help, though she isn't sure why.</p>
+<p>A few months later, sales dip. She asks again.</p>
+<p><strong>She has a list. She still needs the AI.</strong></p></div>
+<div><h3>She gets the skill behind the answer</h3>
+<p>She learns to look at where people leave. Eighty filled a cart and only six paid, so she checks what they see at checkout. It's a $9 shipping fee.</p>
+<p>A few months later, sales dip. She already knows where to look.</p>
+<p><strong>She fixed her shop, and she's becoming a marketer.</strong></p></div>
+</div>
+<p>Both endings help today. Only one changes Lena.</p>
+<h3>Why it matters</h3>
+<p>Relying on answers has a cost. In a trial with nearly 1,000 high school students, those using a ChatGPT-style tool scored 48% higher on math practice. When it was taken away, they scored <strong>17% lower than students who never had it</strong> [3].</p>
+<p>A second version gave hints instead of answers and used teachers' guidance. It removed the harm. It did not beat ordinary study on the final exam, though, so good design alone doesn't guarantee more learning. We have to prove that we do better.</p>
+<h3>What we bring that a general assistant doesn't</h3>
+<div class="scroll"><table>
+<thead><tr><th>After the answer…</th><th>What we can offer</th></tr></thead>
+<tbody>
+<tr><td><strong>"What skill is this?"</strong></td><td>A skills map that names it and shows where it leads</td></tr>
+<tr><td><strong>"Who can teach me?"</strong></td><td>The right few minutes from Google, Wharton, or a working expert, out of more than 355,000 courses [4]</td></tr>
+<tr><td><strong>"Can I try it?"</strong></td><td>Role plays, labs, and guided projects</td></tr>
+<tr><td><strong>"Am I good at it?"</strong></td><td>Assessments built by instructors</td></tr>
+<tr><td><strong>"Will others believe me?"</strong></td><td>Respected certificates, plus evidence of real use</td></tr>
+</tbody></table></div>
+<p><strong>We should be honest about the competition.</strong> General assistants can teach when asked, and our videos already play inside ChatGPT through our own apps [5, 6]. The content alone won't protect us. Our advantage is a product whose whole purpose is to make the learner capable, with everything above connected.</p>
+</section>
+
+<section id="ways-in">
+<h2>Three ways in</h2>
+<p>Everyone who comes to learn has a reason, even if they can't name it yet. Our job is to help them find it. People arrive in one of three situations.</p>
+
+<h3>1. "I have a problem"</h3>
+<p class="lead2">We help solve it, then show the skill behind the solution.</p>
+<figure class="chat" aria-label="Example chat in which Lena finds why her shop has few sales">
+<div class="log">
+<div class="me">people visit my candle shop site but hardly anyone buys</div>
+<div class="ai"><p>That could be the visitors, the product page, or checkout. Let's find out before we fix anything.</p><p>Last month, about how many people visited, added to cart, and bought?</p></div>
+<div class="chips"><span>Help me find those numbers</span><span>I don't track that</span><span>Just give me ideas</span></div>
+<div class="me">1000 visits, 80 added to cart, 6 bought</div>
+<div class="ai"><p>So 80 people wanted a candle, and 74 left without paying. Some of that is normal, but this is high. I'd look at checkout first.</p><p>What do people see there that they haven't seen before?</p></div>
+<div class="me">hmm. shipping. it's $9 and only shows at the end</div>
+<div class="ai"><p>That's a strong suspect. Extra costs are a top reason people give for leaving a cart. Try showing shipping on the product page, then compare the same three numbers next month.</p>
+<div class="skill"><small>The skill behind this</small><b>Reading a marketing funnel</b><p>You just did it: you found where people leave before choosing a fix. It works for ads, emails, and sign-ups too.</p>
+<div class="clip"><span class="play" aria-hidden="true"></span><div><b>The marketing funnel</b><small>Google Career Certificates. 5 minutes</small></div></div></div></div>
+<div class="chips"><span>Watch it</span><span>Try it on my ads</span><span>Just the fix for now</span></div>
+<div class="day">A month later</div>
+<div class="me">60 added to cart, 15 bought! fewer carts, but I think people who don't want to pay shipping are leaving earlier. so the product page is next?</div>
+<div class="ai"><p>That's how a marketer would read it, and you got there without me. It's only one month, so keep watching the numbers.</p><p>What would you test on the product page?</p></div>
+</div>
+<div class="type">Or say it your own way…</div>
+</figure>
+<p class="cap"><strong>Value:</strong> more sales, and she made the second diagnosis herself.</p>
+
+<h3>2. "I should learn this, but I don't know why"</h3>
+<p class="lead2">We help them find where it would improve their life.</p>
+<figure class="chat" aria-label="Example chat in which a learner finds a use for AI">
+<div class="log">
+<div class="me">everyone says I should learn AI but I don't know what I'd use it for</div>
+<div class="ai"><p>Let's find out if it's worth your time. What took longer than it should have this week?</p></div>
+<div class="chips"><span>Writing up notes</span><span>Emails I put off</span><span>Reading long documents</span></div>
+<div class="me">notes. I write up every client call and it takes me an hour</div>
+<div class="ai"><p>Let's try to shrink that. Here are sample notes from a call. Tell the AI what you'd want back, as if you were asking a new assistant.</p></div>
+<div class="me">5 bullets for my client, with next steps and who owns each</div>
+<div class="ai"><p>That gave you a usable draft. It also guessed a deadline that wasn't in the notes, so always check dates.</p>
+<div class="skill"><small>The skill behind this</small><b>Giving AI clear instructions, then checking its work</b><p>Time your next real call. If it saves you 30 minutes each time, that adds up quickly.</p>
+<div class="clip"><span class="play" aria-hidden="true"></span><div><b>Tips for prompting</b><small>Andrew Ng, DeepLearning.AI. 6 minutes</small></div></div></div></div>
+<div class="chips"><span>Show me the draft</span><span>Watch it</span><span>Remind me after my next call</span></div>
+</div>
+<div class="type">Or say it your own way…</div>
+</figure>
+<p class="cap"><strong>Value:</strong> "I should learn AI" becomes "I could get part of that hour back."</p>
+
+<h3>3. "I want to be ready, but I can't use it yet"</h3>
+<p class="lead2">We create the moment, so they can feel progress before real life offers a chance.</p>
+<figure class="chat" aria-label="Example chat in which a future manager practices giving feedback">
+<div class="log">
+<div class="me">I want to be a manager someday but giving people feedback scares me</div>
+<div class="ai"><p>What worries you more: finding the words, or how they'll react?</p></div>
+<div class="chips"><span>Finding the words</span><span>How they'll react</span><span>Both</span></div>
+<div class="me">how they'll react</div>
+<div class="ai"><p>Then let's practice with someone who might react. Sam is on your team and has missed two deadlines. You start.</p></div>
+<div class="me">Sam, the last two reports came in late. what's been getting in the way?</div>
+<div class="ai"><p><strong>Sam:</strong> Honestly, I've been waiting on another team. I didn't want to complain.</p></div>
+<div class="ai"><p>Sam opened up instead of getting defensive.</p>
+<div class="skill"><small>The skill behind this</small><b>Describing what happened without blame</b><p>You gave the facts, then asked a question. You could use it with a friend or teammate this week.</p></div></div>
+<div class="chips"><span>Try a harder reaction</span><span>I have someone in mind</span><span>Not now</span></div>
+</div>
+<div class="type">Or say it your own way…</div>
+</figure>
+<p class="cap"><strong>Value:</strong> they got through a conversation they were afraid of.</p>
+<p class="cap">People, conversations, and results are fictional. The two lectures are real, but have not yet been checked for fit.</p>
+</section>
+
+<section id="identity">
+<h2>From value to identity</h2>
+<p>The biggest reward in learning isn't a finished course. It's noticing that you've changed.</p>
+<p>Marcus manages a restaurant and hopes to become a data analyst.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>What Marcus does</th><th>How he sees himself</th></tr></thead>
+<tbody>
+<tr><td><strong>First day</strong></td><td>Turns a scheduling headache into a question about sales</td><td>"I run a restaurant."</td></tr>
+<tr><td><strong>First month</strong></td><td>Finds the busy hours and changes the schedule</td><td>"I can use data to decide."</td></tr>
+<tr><td><strong>Third month</strong></td><td>Explains a trend to the owner, without help</td><td>"I'm good at this."</td></tr>
+<tr><td><strong>Later</strong></td><td>Earns a certificate, or becomes the person others ask</td><td>"I'm an analyst."</td></tr>
+</tbody></table></div>
+<p>We can't give someone an identity by telling them they're an expert. Belief comes from doing. In a meta-analysis of 61 studies, past success had by far the strongest unique link to people's confidence in their abilities [7].</p>
+<p>So the product has to create real successes, help people notice them, and connect them into a story of who they are becoming.</p>
+</section>
+
+<section id="helix">
+<h2>Helix today, and what's missing</h2>
+<p>Helix already does an important job. It asks people for their goal, finds the skills behind it, brings them courses, and gives them a quiz afterward. It also has a detailed skills map that breaks each skill into smaller abilities and learning objectives.</p>
+<p>But it treats the goal as the start and the quiz as the finish. <strong>What's missing is the person: why the goal matters to them, whether they used the skill, and who they are becoming.</strong></p>
+<div class="path" role="img" aria-label="Helix today covers goal, skills, courses, and quiz. Missing are the bigger mission before the goal, and real use, personal change, and the next step after the quiz.">
+<span class="gap">Bigger mission</span><span>Goal</span><span>Skills</span><span>Courses</span><span>Quiz</span><span class="gap">Did I use it?</span><span class="gap">How have I changed?</span><span class="gap">What's next for me?</span>
+</div>
+<p class="cap">Solid: Helix today. Dashed: what's missing.</p>
+<div class="scroll"><table>
+<thead><tr><th>Gap</th><th>Why it matters</th><th>On the announced roadmap? [8]</th></tr></thead>
+<tbody>
+<tr><td><strong>1. The bigger mission</strong><br>We ask for a goal, but not who they want to become or what's going on now</td><td>"Learn SQL" may really mean "I want to be the person my team trusts with decisions." That changes what to teach and what comes next.</td><td>Partly. It describes using an <em>organization's</em> context, not a person's.</td></tr>
+<tr><td><strong>2. A quiz that connects to real life</strong><br>The quiz checks the course, not the learner's own situation</td><td>Passing shows they understood the lesson. It doesn't show they can use it, or why it matters to them.</td><td>Partly: graded assessments and adaptive practice, but no link to a person's own life</td></tr>
+<tr><td><strong>3. Use in real life</strong><br>The journey ends at the quiz</td><td>This is where people feel the value.</td><td>Partly: learning inside work tools, and practical observation</td></tr>
+<tr><td><strong>4. The result</strong><br>We never ask how it went</td><td>A result is the best reason to come back, and the best guide to what's next.</td><td>Not mentioned</td></tr>
+<tr><td><strong>5. A visible change, and what's next</strong><br>Finishing a skill isn't tied to who they want to be</td><td>People keep going when each skill is clearly a step toward the person they want to become.</td><td>Partly: adaptive paths and a skills record, but not the story of the change</td></tr>
+<tr><td><strong>6. Growing independence</strong><br>We don't track how much help someone needs</td><td>Needing less help is the clearest sign that a skill now belongs to them.</td><td>Not mentioned</td></tr>
+</tbody></table></div>
+<p><strong>There's also a gap in who it's for.</strong> Helix has been announced for organizations first [8]. Meanwhile, revenue from individual learners fell 9% last quarter on a comparable basis [4]. They need a reason to come that is about <em>their</em> life, not their employer's priorities.</p>
+<p class="cap">Today's Helix flow is based on public announcements and the current product experience. The roadmap column reflects public announcements.</p>
+</section>
+
+<section id="improve">
+<h2>What we'd build</h2>
+<p>We add to the Helix chat rather than start over. These work for any goal or subject.</p>
+
+<h3>1. Find the mission behind the goal</h3>
+<p>A goal is what someone types. The mission is why it matters. People often don't tell us, and sometimes haven't put it into words, so the chat needs to ask a little more:</p>
+<ul>
+<li><strong>"What would be different for you if you were great at this?"</strong> finds the mission.</li>
+<li><strong>"Where would it help you right now?"</strong> finds the first real use.</li>
+</ul>
+<p>Ask one question at a time, and spread them over several conversations. If someone isn't sure, offer a guess they can correct: "It sounds like you want to be the person others trust with the numbers. Is that right?" We keep the answer and use it to choose what comes next. The learner can change it at any time.</p>
+
+<h3>2. Connect the quiz to real life</h3>
+<p>Helix already gives a quiz after a course. We'd keep it, and add a question set in the learner's own world.</p>
+<div class="pair ends">
+<div><h3>Today: do you know it?</h3><p>"Which chart type is best for showing change over time?"</p></div>
+<div><h3>Added: can you use it in your life?</h3><p>"Your restaurant's sales fell in March. The owner asks if it's serious. What would you look at first, and why?"</p></div>
+</div>
+<p>Use a check at three moments, each with a clear benefit for the learner:</p>
+<ul>
+<li><strong>Before:</strong> two or three questions, so they can skip what they know.</li>
+<li><strong>After:</strong> one new situation, so they can see that they've got it.</li>
+<li><strong>Weeks later:</strong> one more without help, so they know it stayed.</li>
+</ul>
+
+<h3>3. Make "use it" part of every lesson</h3>
+<p>Each lesson ends with one small action on the learner's own work. The chat gives feedback on what they made. This is the step that turns a course into value.</p>
+
+<h3>4. Follow up like a real mentor</h3>
+<p>A real mentor doesn't say "Continue your course." They care about what happened in your life. The chat follows up on the learner's real situation — "How did the new schedule work out?" — asks what went well or got stuck, and connects what they experienced to what to learn next.</p>
+
+<h3>5. Show who they're becoming, and what's next</h3>
+<p>Replace the progress bar with a story about the person. At key milestones, give learners a recap — like a <strong>Learning Wrapped</strong> — that shows where they started, what they've solved, the bigger problems they can now take on, and the next step toward who they want to be.</p>
+<p>When someone finishes a skill, the chat connects it to their mission: "You can now find the pattern in your numbers. To become the person the owner turns to, the next step is explaining it clearly." It also says why that step comes next, so the learner can choose a different one.</p>
+<div class="become">
+<small>Becoming a data analyst</small>
+<div class="pair"><div><small>When you started</small><p>"I never know how many people to schedule."</p></div><div><small>Now</small><p>"I use sales patterns to plan the week."</p></div></div>
+<ul>
+<li><b>Ask a question data can answer</b><span>Used at work</span></li>
+<li><b>Find a pattern by grouping data</b><span>Used at work</span></li>
+<li><b>Explain a finding with a chart</b><span>Next</span></li>
+</ul>
+</div>
+
+<h3>Optional: let someone else see it</h3>
+<p>Not part of the core product, but a nice-to-have later: with the learner's permission, they can share their milestone recap or ask a colleague to confirm a result.</p>
+</section>
+
+<section id="compare">
+<h2>The same goal, before and after</h2>
+<p>Here is how Marcus's first conversation could go.</p>
+<div class="sidebyside">
+<figure class="chat" aria-label="Simplified example of Helix today">
+<div class="log">
+<div class="day">Helix today</div>
+<div class="ai"><p>What's your goal?</p></div>
+<div class="me">I want to become a data analyst</div>
+<div class="ai"><p>Here are the skills you'll need: spreadsheets, SQL, statistics, and data visualization.</p><p>These courses can help you get there.</p></div>
+<div class="ai"><div class="clip"><span class="play" aria-hidden="true"></span><div><b>Course 1</b><small>Many hours</small></div></div><div class="clip"><span class="play" aria-hidden="true"></span><div><b>Course 2</b><small>Many hours</small></div></div></div>
+<div class="day">After the course</div>
+<div class="ai"><p>Quiz: Which chart type is best for showing change over time?</p></div>
+<div class="me">A line chart</div>
+<div class="ai"><p>Correct!</p></div>
+</div>
+</figure>
+<figure class="chat" aria-label="Example of Helix with the proposed improvements">
+<div class="log">
+<div class="day">Helix with these changes</div>
+<div class="me">I want to become a data analyst</div>
+<div class="ai"><p>What would be different for you if you were one?</p></div>
+<div class="me">I'd stop guessing. I want the owner to trust my calls</div>
+<div class="ai"><p>So you want to be the person people trust with decisions. Where are you guessing today?</p></div>
+<div class="me">I run a restaurant. never know how many people to schedule</div>
+<div class="ai"><p>That's an analyst's question. Say you have three months of sales. What would you look at first?</p></div>
+<div class="chips"><span>Total by month</span><span>By weekday and hour</span><span>Not sure</span></div>
+<div class="me">by weekday and hour, since that's when I need people</div>
+<div class="ai"><p>Exactly. You already know how to ask the question, so we'll skip that part. What's new is grouping the data to see it.</p><div class="clip"><span class="play" aria-hidden="true"></span><div><b>One short lesson</b><small>Then try it on last month's sales</small></div></div></div>
+<div class="day">Two weeks later</div>
+<div class="me">Tuesdays are dead after 8 and Fridays are slammed. moved one person over and it worked!</div>
+<div class="ai"><p>You asked a question, found a pattern, and made a decision with it. That's what analysts do.</p><p>You want the owner to trust your calls. The next step is showing this in one clear chart. Ready?</p></div>
+</div>
+</figure>
+</div>
+<p class="cap">Fictional example. "Helix today" is simplified from the current product experience.</p>
+<p>Both lead to the same skills and courses. In the second, Marcus knows why each step matters, and he is already becoming the person he described.</p>
+</section>
+
+<section id="changes">
+<h2>How the experience changes</h2>
+<p>Together, these changes give every part of Udemy and Coursera a new job.</p>
+<div class="scroll"><table>
+<thead><tr><th>Moment</th><th>Today</th><th>With this product</th></tr></thead>
+<tbody>
+<tr><td><strong>Arriving</strong></td><td>"What do you want to learn?"</td><td>"What's going on? What would you like to be better at?"</td></tr>
+<tr><td><strong>Choosing</strong></td><td>Compare dozens of courses</td><td>Start with a problem; the right lesson comes to you</td></tr>
+<tr><td><strong>Watching</strong></td><td>Begin at lecture one in a Helix learning path</td><td>Watch the part you need, with a reason to care — and know what you'll be able to do right after</td></tr>
+<tr><td><strong>Practicing</strong></td><td>A quiz about the lecture</td><td>Your own work, or a realistic simulation</td></tr>
+<tr><td><strong>Coming back</strong></td><td>"Continue your course"</td><td>A mentor checking in on your real life: "How did the new schedule work out?"</td></tr>
+<tr><td><strong>Finishing</strong></td><td>A certificate</td><td>A certificate plus a new persona and identity you're proud to walk away with</td></tr>
+</tbody></table></div>
+<p><strong>Full courses matter more, not less.</strong> Someone who has just solved a real problem has a reason to go deeper. We expect people to value a full course more after their first win than before it, and we'll test that.</p>
+</section>
+
+<section id="market">
+<h2>How we tell the story</h2>
+<p>Most learning products sell the catalog: how many courses, which partners, what discount. But people don't picture themselves with a catalog. They picture themselves <em>different</em>.</p>
+<p class="promise">We don't sell courses. We help you become the person you want to be.</p>
+<p>The story has two parts, and it needs both. <strong>Value</strong> makes it believable: this helps me with something real, now. <strong>Identity</strong> makes it matter: this is who I'm becoming. Value alone sounds like any useful tool. Identity alone sounds like an empty slogan.</p>
+<div class="scroll"><table>
+<thead><tr><th>Moment</th><th>The message</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><strong>Sign-up</strong></td><td><strong>"Become the person you want to be."</strong><br>Button: "Take the first step"</td><td>Leads with hope and invites a small action. The trial terms stay clearly visible beside the button.</td></tr>
+<tr><td><strong>Finishing a skill</strong></td><td>What you can do now, and the next step toward who you want to be</td><td>Makes the skill part of a bigger story, not the end of a course.</td></tr>
+<tr><td><strong>Renewal</strong></td><td>How far you've come, and the path ahead to who you want to be</td><td>People renew to keep becoming someone, not to keep access to a library.</td></tr>
+</tbody></table></div>
+<p><strong>Make it personal as we learn more.</strong> At sign-up we may know very little, so the message is broad. When we know someone's role or interest, it can name the identity, such as "Become a better marketer." By renewal, we can reflect a direction they may not have seen when they joined, based on what they've enjoyed and done well. We offer it as a suggestion, and they decide.</p>
+<p><strong>Keep it honest.</strong> We don't promise a job or salary, and we never suggest that people aren't enough today. The first session has to deliver a real step, or the message is only a slogan.</p>
+</section>
+
+<section id="plan">
+<h2>What to do first</h2>
+<p>Close one full loop inside the Helix chat: <strong>mission → lesson → real-life check → use → what's next.</strong> Any single piece is easy to copy or ignore. Together they let someone feel the value.</p>
+<div class="scroll"><table>
+<thead><tr><th>Step</th><th>What we add</th><th>What we can build on</th></tr></thead>
+<tbody>
+<tr><td><strong>First</strong></td><td>The mission questions, a "use it" step, and a follow-up that points to what's next</td><td>Microlessons, which already include a real-world scenario; published role plays</td></tr>
+<tr><td><strong>Alongside</strong></td><td>Quiz questions set in the learner's own situation</td><td>The current Helix quiz; skill blueprints, written for designing assessments; question generation; tools that match questions to learning objectives</td></tr>
+<tr><td><strong>Next</strong></td><td>The "who you're becoming" page and milestone recaps (Learning Wrapped)</td><td>Helix skill map; learner profile; the planned skills record</td></tr>
+<tr><td><strong>Later</strong></td><td>Sharing and confirmation by others</td><td>To be explored</td></tr>
+</tbody></table></div>
+<p><strong>Which subjects?</strong> Any goal can start a conversation. We launch the full loop for skills where Helix already has a complete skill blueprint and well-matched lessons, then expand as coverage grows. Early testers should have very different goals, so we don't design for only one kind of learner.</p>
+<p><strong>Before building,</strong> try the loop by hand with about 15 people. A person plays the improved chat. If they don't use what they learned or don't come back to tell us, the software won't fix that.</p>
+<p class="cap">The building blocks named above already exist in some form; coverage and production readiness vary by skill.</p>
+</section>
+
+<section id="test">
+<h2>How we'll know</h2>
+<p>Each promise has two sides: how the <strong>learner</strong> feels it, and how <strong>we as a business</strong> know it's working.</p>
+<div class="scroll"><table>
+<thead><tr><th>Promise</th><th>How the learner knows</th><th>How we know (business)</th></tr></thead>
+<tbody>
+<tr><td><strong>It helps me now</strong></td><td>They use what they learned on something real during the course and see it work</td><td>Proof of real-life application during the learning journey</td></tr>
+<tr><td><strong>I keep the skill</strong></td><td>When we follow up later — in the product or across other channels — they can still use it and feel we genuinely care about their progress</td><td>Follow-up check-ins over time show they're still applying the skill</td></tr>
+<tr><td><strong>I'm changing</strong></td><td>They <em>feel</em> like a different person — through a milestone recap ("Learning Wrapped") and by taking on bigger problems than when they started</td><td>Their language in chat shifts from hesitant to practitioner, they bring bigger problems, and they share their recap or new identity</td></tr>
+<tr><td><strong>It's worth paying for</strong></td><td>They can see how far they've come and who they're becoming, and want to keep going</td><td>Higher renewal among learners who reach real-life wins and engage with their progress/identity recap, plus returning for a second mission</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ol>
+<li><a href="https://academic.oup.com/jcr/article-abstract/42/6/952/2358882">Harnessing Immediate Rewards to Increase Persistence in Long-Term Goals</a>, Journal of Consumer Research, 2016</li>
+<li><a href="https://www.researchgate.net/profile/Chris-Hulleman/publication/341600326_The_Utility-Value_Intervention/links/61f01ac6dafcdb25fd4e9d48/The-Utility-Value-Intervention.pdf">The Utility-Value Intervention</a>, Hulleman and Harackiewicz. A later <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1636446/full">study of online courses</a> found more engagement but no change in grades.</li>
+<li><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a>, PNAS, 2025. High school math; adults solving work problems may differ.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1651562/000165156226000068/cour-20260930xshareholde.htm">Coursera Q3 2026 shareholder letter</a>, October 2026</li>
+<li><a href="https://blog.coursera.org/making-coursera-learning-more-accessible-worldwide-through-an-app-in-chatgpt/">Coursera's app in ChatGPT</a>, October 2025</li>
+<li><a href="https://about.udemy.com/press-releases/udemy-partners-with-openai-to-bring-upskilling-directly-into-chatgpt/">Udemy's app in ChatGPT</a>, February 2026</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29154576/">Sources of self-efficacy: a meta-analysis</a>, 2017. Based on academic settings.</li>
+<li><a href="https://blog.coursera.org/announcing-project-helix/">Announcing Project Helix</a>, Coursera, September 2026</li>
+</ol>
+<p class="cap">Also used: <a href="https://baymard.com/lists/cart-abandonment-rate">Baymard Institute</a> on why shoppers leave carts (about 70% are abandoned on average). Lectures shown: <a href="https://www.coursera.org/learn/foundations-of-digital-marketing-and-e-commerce">Foundations of Digital Marketing and E-commerce</a> (Google) and <a href="https://www.coursera.org/learn/generative-ai-for-everyone">Generative AI for Everyone</a> (DeepLearning.AI).</p>
+</section>
+</main>
+</div>
+</body>
+</html>
